@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeakLevs: Build Momentum You Can Prove | Self Improvement App</title>
+<meta name="description" content="PeakLevs turns your real effort into earned Levs, lifetime tiers and a momentum score you cannot fake. The self improvement app for people serious about levelling up.">
+<meta property="og:title" content="PeakLevs: Build Momentum You Can Prove">
+<meta property="og:description" content="Stop relying on motivation. Earn Levs, rise through five tiers and prove the work with photo verification. £9.99/month or £100 lifetime.">
+<style>
+  :root{
+    --primary:#6d28d9;
+    --primary-dark:#5b21b6;
+    --accent:#22d3ee;
+    --bg:#0f0a1e;
+    --surface:#1b132f;
+    --surface-2:#241a3d;
+    --text:#f4f1fb;
+    --muted:#b6abce;
+    --border:#352a52;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+  a{color:inherit;}
+  .btn{
+    display:inline-block;background:var(--primary);color:#fff;text-decoration:none;
+    font-weight:700;padding:16px 34px;border-radius:12px;font-size:1.05rem;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:hover{background:var(--primary-dark);transform:translateY(-2px);}
+  .btn-outline{
+    background:transparent;border:2px solid var(--primary);color:var(--text);
+    padding:14px 32px;
+  }
+  .btn-outline:hover{background:var(--surface-2);transform:translateY(-2px);}
+  .disclosure{
+    background:var(--surface);border-bottom:1px solid var(--border);
+    font-size:.85rem;color:var(--muted);text-align:center;padding:10px 20px;
+  }
+  /* hero */
+  .hero{padding:80px 0 70px;text-align:center;
+    background:radial-gradient(1100px 500px at 50% -10%,rgba(109,40,217,.45),transparent 60%);}
+  .badge{display:inline-block;background:var(--surface-2);border:1px solid var(--border);
+    color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;padding:7px 16px;border-radius:999px;margin-bottom:22px;}
+  .hero h1{font-size:2.9rem;line-height:1.12;margin-bottom:18px;letter-spacing:-.02em;}
+  .hero p.sub{font-size:1.2rem;color:var(--muted);max-width:640px;margin:0 auto 32px;}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .cta-note{margin-top:16px;color:var(--muted);font-size:.92rem;}
+  /* trust bar */
+  .trust{display:flex;gap:36px;justify-content:center;flex-wrap:wrap;
+    padding:26px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    background:var(--surface);}
+  .trust div{text-align:center;}
+  .trust .n{font-size:1.5rem;font-weight:800;color:var(--accent);}
+  .trust .l{font-size:.85rem;color:var(--muted);}
+  /* sections */
+  section{padding:70px 0;}
+  h2{font-size:2rem;text-align:center;margin-bottom:14px;letter-spacing:-.01em;}
+  .lead{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 44px;font-size:1.08rem;}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;}
+  .card .ico{font-size:1.9rem;margin-bottom:12px;}
+  .card h3{font-size:1.2rem;margin-bottom:8px;}
+  .card p{color:var(--muted);font-size:.97rem;}
+  /* tiers */
+  .tiers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;}
+  .tier{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;
+    padding:16px 20px;text-align:center;min-width:150px;}
+  .tier b{display:block;font-size:1.05rem;margin-bottom:4px;}
+  .tier span{color:var(--muted);font-size:.82rem;}
+  /* pricing */
+  .pricing-wrap{background:var(--surface);}
+  .plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:760px;margin:0 auto;}
+  .plan{background:var(--surface-2);border:1px solid var(--border);border-radius:18px;
+    padding:34px 28px;text-align:center;position:relative;}
+  .plan.best{border-color:var(--primary);box-shadow:0 0 0 3px rgba(109,40,217,.25);}
+  .plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--primary);color:#fff;font-size:.72rem;font-weight:700;
+    padding:5px 14px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em;}
+  .plan h3{font-size:1.25rem;margin-bottom:10px;}
+  .plan .price{font-size:2.4rem;font-weight:800;}
+  .plan .per{color:var(--muted);font-size:.95rem;margin-bottom:18px;}
+  .plan ul{list-style:none;text-align:left;margin:0 auto 24px;max-width:260px;}
+  .plan li{padding:7px 0 7px 26px;position:relative;color:var(--muted);font-size:.95rem;}
+  .plan li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:800;}
+  .reassure{text-align:center;color:var(--muted);font-size:.92rem;margin-top:28px;max-width:560px;margin-left:auto;margin-right:auto;}
+  /* who */
+  .who-list{max-width:640px;margin:0 auto;}
+  .who-list li{list-style:none;padding:12px 0 12px 34px;position:relative;font-size:1.05rem;border-bottom:1px solid var(--border);}
+  .who-list li::before{content:"\2192";position:absolute;left:4px;color:var(--accent);font-weight:800;}
+  /* faq */
+  .faq{max-width:740px;margin:0 auto;}
+  details{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:18px 22px;margin-bottom:12px;}
+  summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+";float:right;color:var(--accent);font-weight:800;}
+  details[open] summary::after{content:"\2212";}
+  details p{color:var(--muted);margin-top:12px;}
+  /* final */
+  .final{text-align:center;
+    background:radial-gradient(900px 400px at 50% 120%,rgba(109,40,217,.45),transparent 60%);}
+  .final h2{font-size:2.3rem;}
+  /* footer */
+  footer{border-top:1px solid var(--border);padding:34px 0;text-align:center;color:var(--muted);font-size:.9rem;}
+  footer a{color:var(--accent);text-decoration:none;}
+  @media(max-width:760px){
+    .hero h1{font-size:2.1rem;}
+    .grid{grid-template-columns:1fr;}
+    .plans{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<nav style="background:#16102a;border-bottom:1px solid #2a2142;position:sticky;top:0;z-index:50"><div style="max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><a href="index.html" style="font-weight:900;letter-spacing:.4px;color:#ffffff;text-decoration:none;font-size:1.05rem;margin-right:auto">PeakLevs</a><a href="how-to-develop-self-discipline.html" style="color:#cfc5e6;text-decoration:none;font-weight:600;font-size:.95rem">Discipline System</a><a href="best-habit-tracker-apps.html" style="color:#cfc5e6;text-decoration:none;font-weight:600;font-size:.95rem">Best Trackers</a><a href="peaklevs-vs-habitica.html" style="color:#cfc5e6;text-decoration:none;font-weight:600;font-size:.95rem">vs Habitica</a><a href="peaklevs-vs-streaks.html" style="color:#cfc5e6;text-decoration:none;font-weight:600;font-size:.95rem">vs Streaks</a><a href="https://peaklevs.com/?utm_source=ghpages&utm_medium=content" target="_blank" rel="noopener" style="background:#7c4ddb;color:#ffffff;text-decoration:none;font-weight:800;padding:9px 18px;border-radius:8px;font-size:.92rem">Visit PeakLevs</a></div></nav>
+
+<div class="disclosure">
+  Published by PeakLevs. Pricing shown is current at time of writing: £9.99 per month or £100 for lifetime access. Check the app for the latest pricing.
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">The self improvement app you cannot lie to</span>
+    <h1>Stop relying on motivation.<br>Build momentum you can prove.</h1>
+    <p class="sub">PeakLevs turns your real effort into earned Levs, lifetime tiers and a momentum score you cannot fake, so showing up stops being a daily debate and becomes who you are.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://peaklevs.com/?utm_source=ghpages&utm_medium=content" target="_blank" rel="noopener">Start building momentum - £9.99/month</a>
+      <a class="btn btn-outline" href="#pricing">See pricing</a>
+    </div>
+    <p class="cta-note">iOS and Android. Cancel anytime, or pay once for lifetime access.</p>
+  </div>
+</header>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div><div class="n">5</div><div class="l">earned tiers to climb</div></div>
+  <div><div class="n">+25%</div><div class="l">bonus for proof photos</div></div>
+  <div><div class="n">iOS + Android</div><div class="l">log from any device</div></div>
+</div>
+
+<!-- FEATURES -->
+<section>
+  <div class="wrap">
+    <h2>Why a checkbox was never going to work</h2>
+    <p class="lead">Most habit apps stop at a tick you can lie to. PeakLevs starts there and turns your effort into something visible, proven and worth defending.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">&#9889;</div>
+        <h3>Every action earns Levs</h3>
+        <p>Log an action and earn Levs weighted by what it takes. Build streaks for momentum multipliers. Your effort finally counts for something you can see.</p>
+      </div>
+      <div class="card">
+        <div class="ico">&#128247;</div>
+        <h3>Prove it, do not claim it</h3>
+        <p>Add a proof photo to any logged action for a 25% bonus. Honest effort is worth more, and phantom days quietly disappear.</p>
+      </div>
+      <div class="card">
+        <div class="ico">&#127942;</div>
+        <h3>Earn lifetime status</h3>
+        <p>Rise through five tiers, from Spark to Legendary. Your Levs never decrease, so your tier is a lasting record of everything you have built.</p>
+      </div>
+      <div class="card">
+        <div class="ico">&#128200;</div>
+        <h3>Momentum you cannot fake</h3>
+        <p>Your total shows what you have built. Your momentum rate shows how active you have been lately, so you cannot coast on a good month from last year.</p>
+      </div>
+      <div class="card">
+        <div class="ico">&#128101;</div>
+        <h3>Real accountability</h3>
+        <p>Climb a community leaderboard of people doing the actual work. Showing up stops being a private debate and becomes something you measure.</p>
+      </div>
+      <div class="card">
+        <div class="ico">&#9881;</div>
+        <h3>The full system, included</h3>
+        <p>Analytics, custom goals and smart reminders all come as standard. No tiers, no paywalled extras, one price for everything.</p>
+      </div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier"><b>Spark</b><span>0 - 99 Levs</span></div>
+      <div class="tier"><b>Rising</b><span>100 - 499</span></div>
+      <div class="tier"><b>Driven</b><span>500 - 1,999</span></div>
+      <div class="tier"><b>Relentless</b><span>2,000 - 9,999</span></div>
+      <div class="tier"><b>Legendary</b><span>10,000+</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO FOR -->
+<section style="background:var(--surface);">
+  <div class="wrap">
+    <h2>Built for people serious about levelling up</h2>
+    <p class="lead">PeakLevs is for the person who is done with fake productivity and wants the work to show.</p>
+    <ul class="who-list">
+      <li>You set goals on Monday and want a system that holds them by Thursday</li>
+      <li>You want your effort to be visible and proven, not lost in a forgotten checklist</li>
+      <li>You are motivated by earned status and a bit of honest competition</li>
+      <li>You want one app for habits, goals and discipline, on iOS or Android</li>
+      <li>You would rather build a real record than perform productivity for an app</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-wrap" id="pricing">
+  <div class="wrap">
+    <h2>One price. Every feature.</h2>
+    <p class="lead">No tiers to compare, no extras to unlock. Pick monthly or pay once for lifetime access.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Monthly</h3>
+        <div class="price">£9.99</div>
+        <div class="per">per month</div>
+        <ul>
+          <li>Full Levs scoring engine</li>
+          <li>Photo verification + 25% bonus</li>
+          <li>All five tiers and the leaderboard</li>
+          <li>Analytics, custom goals, reminders</li>
+          <li>Cancel anytime</li>
+        </ul>
+        <a class="btn" style="width:100%;" href="https://peaklevs.com/?utm_source=ghpages&utm_medium=content" target="_blank" rel="noopener">Start for £9.99/month</a>
+      </div>
+      <div class="plan best">
+        <span class="tag">Pay once</span>
+        <h3>Lifetime</h3>
+        <div class="price">£100</div>
+        <div class="per">one-time, then it is yours</div>
+        <ul>
+          <li>Everything in monthly</li>
+          <li>No recurring payments</li>
+          <li>Decide once, never think about it again</li>
+          <li>Your tier and Levs are permanent</li>
+          <li>Full feature set forever</li>
+        </ul>
+        <a class="btn" style="width:100%;" href="https://peaklevs.com/?utm_source=ghpages&utm_medium=content" target="_blank" rel="noopener">Get lifetime access (£100)</a>
+      </div>
+    </div>
+    <p class="reassure">Cancel the monthly plan anytime, you stay in control. Your Levs never decrease, so anything you build is yours to keep. Prefer to decide once? The lifetime option means you never think about pricing again.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <h2>Questions, answered</h2>
+    <div class="faq" style="margin-top:30px;">
+      <details>
+        <summary>How does PeakLevs actually keep me consistent?</summary>
+        <p>It makes your effort visible and hard to fake. Every action earns Levs, proof photos add a 25% bonus, streaks build momentum, and you climb earned tiers. When the work is recorded and on display, showing up stops being a daily debate.</p>
+      </details>
+      <details>
+        <summary>Is this a fitness tracker?</summary>
+        <p>No. PeakLevs is a personal-development app for habits, goals, discipline and levelling up across your whole life. You can track training if you want, but it is built for anyone serious about self-improvement, not just workouts.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>PeakLevs is £9.99 per month, or £100 once for lifetime access. Both include the full feature set: analytics, custom goals, smart reminders, the leaderboard and everything else. There are no paywalled extras.</p>
+      </details>
+      <details>
+        <summary>What are the tiers?</summary>
+        <p>There are five: Spark (0 to 99 Levs), Rising (100 to 499), Driven (500 to 1,999), Relentless (2,000 to 9,999) and Legendary (10,000+). Your tier is a lifetime achievement that reflects sustained real-world action.</p>
+      </details>
+      <details>
+        <summary>How does the proof photo work?</summary>
+        <p>When you log an action you can attach a photo as evidence the work happened. That earns a 25% Levs bonus, so honest effort is rewarded and it is far harder to fool yourself.</p>
+      </details>
+      <details>
+        <summary>Can I cancel?</summary>
+        <p>Yes. The monthly plan is month to month and you can cancel anytime. If you would rather not think about pricing at all, the £100 lifetime option lets you pay once.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>Make the work show.</h2>
+    <p class="lead">If you are done relying on motivation and ready for a system that proves the work and rewards it, PeakLevs is waiting.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://peaklevs.com/?utm_source=ghpages&utm_medium=content" target="_blank" rel="noopener">Start building momentum - £9.99/month</a>
+      <a class="btn btn-outline" href="https://peaklevs.com/?utm_source=ghpages&utm_medium=content" target="_blank" rel="noopener">Or pay once for lifetime (£100)</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    PeakLevs - the self improvement app for people serious about levelling up.<br>
+    <a href="https://peaklevs.com/?utm_source=ghpages&utm_medium=content" target="_blank" rel="noopener">peaklevs.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
